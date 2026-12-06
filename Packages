@@ -133,6 +133,21 @@ Author: crctdd
 Icon: file:///Library/PreferenceLoader/Preferences/CraneDropDown.bundle/icon.png
 Name: Crane Drop Down
 
+Package: com.gavin.swapfix
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Maintainer: gavin
+Depends: firmware (>= 15.0), preferenceloader, python3
+Filename: debs/com.gavin.swapfix_1.0.0_iphoneos-arm64e.deb
+Size: 44064
+MD5sum: b327982cfa2e8e2272b122119d183a80
+SHA1: 4e4077829d3fe11cf557eb4fa115e5a8228c5562
+SHA256: 73ce7786dc8beadabdbb21425d851be5bb4d7f65519470bab2b1bc6b01770c06
+Section: Tweaks
+Description: iOS 17 安全适配版：2GB/4GB swap 上限、禁用回收、iPad 式整 App 换出和可搜索的 App 保护列表；动态校验内核布局，失败只读。已适配 iPhone 15 Pro (iOS 17.0)、iPhone 15 Pro Max (iOS 17.1 / 17.2.1)。
+Author: gavin
+Name: SwapFix
+
 Package: com.noads.tweka
 Version: 1.2.8
 Architecture: iphoneos-arm64e
