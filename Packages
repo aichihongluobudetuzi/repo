@@ -178,6 +178,36 @@ Description: 内核级 swap 调优：1/2/3/4GB swap 上限、禁用 swap 回收�
 Author: gavin
 Name: SwapFix
 
+Package: com.gavin.swapfix
+Version: 1.1.5
+Architecture: iphoneos-arm64
+Maintainer: gavin
+Depends: firmware (>= 15.0), preferenceloader, python3
+Filename: debs/com.gavin.swapfix_1.1.5_iphoneos-arm64.deb
+Size: 53108
+MD5sum: 0739f749c7d17e9d18413ec25238a5e2
+SHA1: 373ba724a50fae8c35ab089ddbc21fcb6d2769f6
+SHA256: c25ed2c7b2f77a2ef09d86d32ec4ae91e6e1b047824726605983cf779fcb69c8
+Section: Tweaks
+Description: 内核级 swap 调优：1/2/3/4GB swap 上限、禁用 swap 回收、iPad 式整 App 换出、后台 App 保护列表；动态校验内核布局，失败只读。已适配 iPhone 15 Pro (iOS 17.0)、iPhone 15 Pro Max (iOS 17.1 / 17.2.1)、iPhone 14 Pro Max (iOS 16.4.1)、iPhone 13 (iOS 16.1.1)。
+Author: gavin
+Name: SwapFix
+
+Package: com.gavin.swapfix
+Version: 1.1.5
+Architecture: iphoneos-arm64e
+Maintainer: gavin
+Depends: firmware (>= 15.0), preferenceloader, python3
+Filename: debs/com.gavin.swapfix_1.1.5_iphoneos-arm64e.deb
+Size: 53104
+MD5sum: 1828d88ea37bb4e206b1558a4ec00cfd
+SHA1: 279442e80f6199f812078457fbdb23c5ff0a10d4
+SHA256: c5e3b7751cc517e84c8af2d5dc5bca8c13156098a7f71de70c01fb17694f7e6b
+Section: Tweaks
+Description: 内核级 swap 调优：1/2/3/4GB swap 上限、禁用 swap 回收、iPad 式整 App 换出、后台 App 保护列表；动态校验内核布局，失败只读。已适配 iPhone 15 Pro (iOS 17.0)、iPhone 15 Pro Max (iOS 17.1 / 17.2.1)、iPhone 14 Pro Max (iOS 16.4.1)、iPhone 13 (iOS 16.1.1)。
+Author: gavin
+Name: SwapFix
+
 Package: com.noads.tweka
 Version: 1.2.8
 Architecture: iphoneos-arm64e
