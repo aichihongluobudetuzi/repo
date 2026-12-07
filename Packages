@@ -179,6 +179,62 @@ Author: gavin
 Name: SwapFix
 
 Package: com.gavin.swapfix
+Version: 1.1.12
+Architecture: iphoneos-arm64
+Maintainer: gavin
+Depends: firmware (>= 15.0), preferenceloader, python3
+Filename: debs/com.gavin.swapfix_1.1.12_iphoneos-arm64.deb
+Size: 57300
+MD5sum: 22d0806a3eb7ee3eb594e388becf06de
+SHA1: c7ec69eda6e83614b9809021954375f4e282a666
+SHA256: 4b6d860ed44867182e67e14f5c27705572497408b948eeee39b892aacccac24c
+Section: Tweaks
+Description: 内核级 swap 调优：1/2/3/4GB swap 上限、禁用 swap 回收、iPad 式整 App 换出、后台 App 保护列表；动态校验内核布局，失败只读。已适配 iPhone 15 Pro (iOS 17.0)、iPhone 15 Pro Max (iOS 17.1 / 17.2.1)、iPhone 14 Pro Max (iOS 16.4.1)、iPhone 13 (iOS 16.1.1)。
+ .
+ 装完自查（全部只读，跑多少次都没有副作用）。
+ 只读自检，逐行 PASS/FAIL，最后一行 VERDICT：
+ sudo python3 /Library/SwapFix/swapfixd.py --selftest
+ .
+ 查当前内核里的实际值（config / reclaim / swap_all）：
+ sudo python3 /Library/SwapFix/swapfixd.py --check
+ .
+ 守护进程状态与最近日志：
+ launchctl print system/com.gavin.swapfixd | grep -E 'state|pid|last exit'
+ tail -30 /var/mobile/Library/Logs/swapfix/swapfixd.log
+ .
+ 无根越狱（Dopamine 等）把 /Library 换成 /var/jb/Library 再跑。
+Author: gavin
+Name: SwapFix
+
+Package: com.gavin.swapfix
+Version: 1.1.12
+Architecture: iphoneos-arm64e
+Maintainer: gavin
+Depends: firmware (>= 15.0), preferenceloader, python3
+Filename: debs/com.gavin.swapfix_1.1.12_iphoneos-arm64e.deb
+Size: 57284
+MD5sum: 37f25d92cfe12624798c32f6eccc8c9b
+SHA1: a329970ae0702cfcc6c73000f999c6de1df4cd53
+SHA256: d27901be9abee25006bfbd4a5390a4bd84e8dd931205c6e1dccdc874e1431edf
+Section: Tweaks
+Description: 内核级 swap 调优：1/2/3/4GB swap 上限、禁用 swap 回收、iPad 式整 App 换出、后台 App 保护列表；动态校验内核布局，失败只读。已适配 iPhone 15 Pro (iOS 17.0)、iPhone 15 Pro Max (iOS 17.1 / 17.2.1)、iPhone 14 Pro Max (iOS 16.4.1)、iPhone 13 (iOS 16.1.1)。
+ .
+ 装完自查（全部只读，跑多少次都没有副作用）。
+ 只读自检，逐行 PASS/FAIL，最后一行 VERDICT：
+ sudo python3 /Library/SwapFix/swapfixd.py --selftest
+ .
+ 查当前内核里的实际值（config / reclaim / swap_all）：
+ sudo python3 /Library/SwapFix/swapfixd.py --check
+ .
+ 守护进程状态与最近日志：
+ launchctl print system/com.gavin.swapfixd | grep -E 'state|pid|last exit'
+ tail -30 /var/mobile/Library/Logs/swapfix/swapfixd.log
+ .
+ 无根越狱（Dopamine 等）把 /Library 换成 /var/jb/Library 再跑。
+Author: gavin
+Name: SwapFix
+
+Package: com.gavin.swapfix
 Version: 1.1.5
 Architecture: iphoneos-arm64
 Maintainer: gavin
