@@ -303,6 +303,74 @@ Author: gavin
 Name: SwapFix
 
 Package: com.gavin.swapfix
+Version: 1.1.24
+Architecture: iphoneos-arm64
+Maintainer: gavin
+Depends: firmware (>= 15.0), preferenceloader, python3
+Filename: debs/com.gavin.swapfix_1.1.24_iphoneos-arm64.deb
+Size: 65852
+MD5sum: 4a464f9e8f9c7814393d91283a84addf
+SHA1: 660450ce748056d61869108f6db5acb2e68df30f
+SHA256: ab3517175dcece1fe3988cf20132af773740e513268cb69c5a6959c9b60d793f
+Section: Tweaks
+Description: 内核级 swap 调优：1/2/3/4GB swap 上限、禁用 swap 回收、iPad 式整 App 换出、后台 App 保护列表。动态校验内核布局，失败自动只读；写前备份，回读不一致自动回滚。
+ .
+ 已适配：iPhone 15 Pro (17.0)、iPhone 15 Pro Max (17.1 / 17.2.1)、iPhone 14 Pro Max (16.4.1)、iPhone 13 (16.1.1)。
+ 面板：设置 → SwapFix。依赖 preferenceloader、python3，装完 respring。
+ .
+ 装完自查（全部只读，跑多少次都没有副作用）：
+ 1) 布局自检，逐行 PASS/FAIL，最后一行 VERDICT：
+ sudo python3 /Library/SwapFix/swapfixd.py --selftest
+ 2) 内核实际值（config / reclaim / swap_all）：
+ sudo python3 /Library/SwapFix/swapfixd.py --check
+ 3) 守护进程（启动行不带 (once)、自提回读=256MB、runs 不涨即正常）：
+ grep '守护进程进程启动\|自提' /var/mobile/Library/Logs/swapfix/swapfixd.log | tail -n 4
+ launchctl print system/com.gavin.swapfixd | grep -E 'state|pid|runs|last exit'
+ 4) 一键诊断包（连日志一起打包，方便发回排障）：
+ sudo sh /Library/SwapFix/diag.sh
+ .
+ 新机型先建只读标记再试：sudo touch /var/mobile/Library/Preferences/swapfix.dryrun
+ 删标记后 sudo touch /var/mobile/Library/Preferences/com.gavin.swapfix.plist 触发真写（只删标记不触发）。
+ 日志：/var/mobile/Library/Logs/swapfix/swapfixd.log（tail -30 同路径看完整）。
+ 无根越狱（Dopamine 等）把 /Library 换成 /var/jb/Library 再跑。
+Author: gavin
+Name: SwapFix
+
+Package: com.gavin.swapfix
+Version: 1.1.24
+Architecture: iphoneos-arm64e
+Maintainer: gavin
+Depends: firmware (>= 15.0), preferenceloader, python3
+Filename: debs/com.gavin.swapfix_1.1.24_iphoneos-arm64e.deb
+Size: 65852
+MD5sum: b711fee40be8f4f45ddf6d3eff1b32fb
+SHA1: 0cca58ab2901e31324130278c78dd5ae45121daa
+SHA256: c4fc1307b728a1711252851077986f28bfa7a7650d565f2ea7a86366898f5bb6
+Section: Tweaks
+Description: 内核级 swap 调优：1/2/3/4GB swap 上限、禁用 swap 回收、iPad 式整 App 换出、后台 App 保护列表。动态校验内核布局，失败自动只读；写前备份，回读不一致自动回滚。
+ .
+ 已适配：iPhone 15 Pro (17.0)、iPhone 15 Pro Max (17.1 / 17.2.1)、iPhone 14 Pro Max (16.4.1)、iPhone 13 (16.1.1)。
+ 面板：设置 → SwapFix。依赖 preferenceloader、python3，装完 respring。
+ .
+ 装完自查（全部只读，跑多少次都没有副作用）：
+ 1) 布局自检，逐行 PASS/FAIL，最后一行 VERDICT：
+ sudo python3 /Library/SwapFix/swapfixd.py --selftest
+ 2) 内核实际值（config / reclaim / swap_all）：
+ sudo python3 /Library/SwapFix/swapfixd.py --check
+ 3) 守护进程（启动行不带 (once)、自提回读=256MB、runs 不涨即正常）：
+ grep '守护进程进程启动\|自提' /var/mobile/Library/Logs/swapfix/swapfixd.log | tail -n 4
+ launchctl print system/com.gavin.swapfixd | grep -E 'state|pid|runs|last exit'
+ 4) 一键诊断包（连日志一起打包，方便发回排障）：
+ sudo sh /Library/SwapFix/diag.sh
+ .
+ 新机型先建只读标记再试：sudo touch /var/mobile/Library/Preferences/swapfix.dryrun
+ 删标记后 sudo touch /var/mobile/Library/Preferences/com.gavin.swapfix.plist 触发真写（只删标记不触发）。
+ 日志：/var/mobile/Library/Logs/swapfix/swapfixd.log（tail -30 同路径看完整）。
+ 无根越狱（Dopamine 等）把 /Library 换成 /var/jb/Library 再跑。
+Author: gavin
+Name: SwapFix
+
+Package: com.gavin.swapfix
 Version: 1.1.5
 Architecture: iphoneos-arm64
 Maintainer: gavin
