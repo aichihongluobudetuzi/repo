@@ -1,0 +1,56 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#34C759",
+  "tabs": [
+    {
+      "tabname": "详情",
+      "class": "DepictionStackView",
+      "views": [
+        { "class": "DepictionHeaderView", "title": "这是什么" },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "SwapFix 通过 libjailbreak 读写内核的 swap 配置，扩大 App 换出（压缩内存）与磁盘 swap 的限额。\n\n**全自动适配**：装上即用，不挑机型 —— 内核布局由四元组签名自动解析，写入前先机器自证（selfcert），硬项全部 PASS 才放行真写，任一硬项 FAIL 自动转只读，宁可不写也不写错。机型 profile 条目只作交叉核对参考，不再挡任何机器。"
+        },
+        { "class": "DepictionSeparatorView" },
+        { "class": "DepictionHeaderView", "title": "诊断命令（只读，随时可跑）" },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "**守护进程日志** —— 自证结果、写入「应用结果: 成功 (ok)」、每分钟的 jetsam 自提：\n```\nsudo tail -n 60 /var/mobile/Library/Logs/swapfix/swapfixd.log\n```\n触发写入（改偏好）后约 60 秒再看，主循环一分钟一拍。\n\n**机器自证明细** —— 每次放行写入的逐项结果 JSON（时间、build、内核 base、四元组偏移、PASS/FAIL）：\n```\ncat /var/mobile/Library/Logs/swapfix/selfcert.json\n```\n\n**逐项布局自检** —— 逐行 PASS/FAIL + VERDICT，判定「布局解析对不对」：\n```\nsudo python3 /var/jb/Library/SwapFix/swapfixd.py --selftest\n```\n\n**现状快照** —— 判「写入生效没」最快的一条（config/reclaim/swap_all 实值、档位换算、vm.swapusage、jetsam 权限）：\n```\nsudo python3 /var/jb/Library/SwapFix/swapfixd.py --check\n```"
+        },
+        { "class": "DepictionSeparatorView" },
+        { "class": "DepictionHeaderView", "title": "常用操作" },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "新设备首次写入前，先开 dry-run 演练（只记录、不写内核）：\n```\nsudo touch /var/mobile/Library/Preferences/swapfix.dryrun\n```\n演练满意后删掉标记，然后触发真写：\n```\nsudo touch /var/mobile/Library/Preferences/com.gavin.swapfix.plist\n```\n（主循环只认偏好文件的 mtime 变化；删 .dryrun 本身不触发。）\n\n⚠️ 判「破限」盯 `vm.swapusage total`，不要数 `/var/vm` 里的文件（目录里的旧文件不进内核记账）。"
+        },
+        { "class": "DepictionSeparatorView" },
+        { "class": "DepictionHeaderView", "title": "信息" },
+        { "class": "DepictionTableTextView", "title": "版本", "text": "2.0.0" },
+        { "class": "DepictionTableTextView", "title": "支持", "text": "iOS 16.0+ · RootHide（arm64e）· Dopamine 无根（arm64）" },
+        { "class": "DepictionTableTextView", "title": "包 ID", "text": "com.gavin.swapfix" }
+      ]
+    },
+    {
+      "tabname": "更新日志",
+      "class": "DepictionStackView",
+      "views": [
+        { "class": "DepictionSubheaderView", "title": "2.0.0" },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "- **全自动适配正式版**：写入门禁改为机器自证 —— selftest 硬项 + 预检全 PASS 自动放行真写，无 profile 条目机型装包即用；任一硬项 FAIL 自动转只读。\n- 机型 profile 条目降为交叉核对参考，不再挡写入。\n- 已实测未收录机型自助适配：iPhone 13 mini（iOS 16.2）、iPhone SE3（iOS 16.6）。"
+        },
+        { "class": "DepictionSubheaderView", "title": "1.2.0" },
+        {
+          "class": "DepictionMarkdownView",
+          "useSpacing": true,
+          "markdown": "- 自证门禁初版：自证通过、且已有实测写入实证的机型放行真写。"
+        }
+      ]
+    }
+  ]
+}

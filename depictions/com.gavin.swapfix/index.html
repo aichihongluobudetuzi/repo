@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwapFix 详情</title>
+<style>
+ body{font-family:-apple-system,"PingFang SC",sans-serif;margin:1rem auto;max-width:42rem;padding:0 1rem;color:#1c1c1e;line-height:1.6}
+ h1{font-size:1.5rem} h2{font-size:1.15rem;margin-top:1.8rem;border-bottom:1px solid #e5e5ea;padding-bottom:.3rem}
+ pre{background:#f2f2f7;border-radius:8px;padding:.75rem;overflow-x:auto;font-size:.85rem}
+ code{font-family:ui-monospace,Menlo,monospace;background:#f2f2f7;border-radius:4px;padding:.1rem .35rem;font-size:.9em}
+ pre code{background:none;padding:0}
+ .note{background:#fff8e1;border-left:4px solid #f5a623;padding:.6rem .8rem;border-radius:6px}
+ table{border-collapse:collapse;width:100%} td{padding:.35rem .5rem;border-bottom:1px solid #e5e5ea} td:first-child{width:7rem;color:#6e6e73}
+</style>
+</head>
+<body>
+<h1>SwapFix</h1>
+<p>SwapFix 通过 libjailbreak 读写内核的 swap 配置，扩大 App 换出（压缩内存）与磁盘 swap 的限额。</p>
+<p><strong>全自动适配</strong>：装上即用，不挑机型 —— 内核布局由四元组签名自动解析，写入前先机器自证（selfcert），硬项全部 PASS 才放行真写，任一硬项 FAIL 自动转只读，宁可不写也不写错。机型 profile 条目只作交叉核对参考，不再挡任何机器。</p>
+
+<h2>诊断命令（只读，随时可跑）</h2>
+<p><strong>守护进程日志</strong> —— 自证结果、写入「应用结果: 成功 (ok)」、每分钟的 jetsam 自提。触发写入（改偏好）后约 60 秒再看，主循环一分钟一拍：</p>
+<pre><code>sudo tail -n 60 /var/mobile/Library/Logs/swapfix/swapfixd.log</code></pre>
+<p><strong>机器自证明细</strong> —— 每次放行写入的逐项结果 JSON（时间、build、内核 base、四元组偏移、PASS/FAIL）：</p>
+<pre><code>cat /var/mobile/Library/Logs/swapfix/selfcert.json</code></pre>
+<p><strong>逐项布局自检</strong> —— 逐行 PASS/FAIL + VERDICT，判定「布局解析对不对」：</p>
+<pre><code>sudo python3 /var/jb/Library/SwapFix/swapfixd.py --selftest</code></pre>
+<p><strong>现状快照</strong> —— 判「写入生效没」最快的一条（config/reclaim/swap_all 实值、档位换算、vm.swapusage、jetsam 权限）：</p>
+<pre><code>sudo python3 /var/jb/Library/SwapFix/swapfixd.py --check</code></pre>
+
+<h2>常用操作</h2>
+<p>新设备首次写入前，先开 dry-run 演练（只记录、不写内核）：</p>
+<pre><code>sudo touch /var/mobile/Library/Preferences/swapfix.dryrun</code></pre>
+<p>演练满意后删掉标记，然后触发真写（主循环只认偏好文件的 mtime 变化；删 .dryrun 本身不触发）：</p>
+<pre><code>sudo touch /var/mobile/Library/Preferences/com.gavin.swapfix.plist</code></pre>
+<p class="note">⚠️ 判「破限」盯 <code>vm.swapusage total</code>，不要数 <code>/var/vm</code> 里的文件（目录里的旧文件不进内核记账）。</p>
+
+<h2>信息</h2>
+<table>
+<tr><td>版本</td><td>2.0.0</td></tr>
+<tr><td>支持</td><td>iOS 16.0+ · RootHide（arm64e）· Dopamine 无根（arm64）</td></tr>
+<tr><td>包 ID</td><td>com.gavin.swapfix</td></tr>
+</table>
+</body>
+</html>
