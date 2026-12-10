@@ -1,21 +1,21 @@
 Origin: 三七
 Label: 三七
 Suite: stable
-Version: 20261210162647
+Version: 20261210232119
 Codename: ios
 Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
 Components: main
 Description: 三七软件源
-Date: Thu, 10 Dec 2026 16:26:47 +0000
+Date: Thu, 10 Dec 2026 23:21:19 +0000
 MD5Sum:
- a24c4fe120b6f9c66fd7e9f7db8ec7b5 32616 Packages
- 12c5f0ac811c40c0a20681206cc1239f 8200 Packages.gz
- f011ca27a4d30b2dbb09d5c071acfdee 8151 Packages.bz2
+ 1697e87e3c4673181a378c46aa8ce34a 36836 Packages
+ 752a8b15d3728e8a31b62b7d8666fd41 8606 Packages.gz
+ f47bd7a8c26ca8f80ed969932b46adce 8427 Packages.bz2
 SHA1:
- 8dd2ec51b72e16d228943219b566b29a87dc077f 32616 Packages
- 8f63b0eccb9663709b10e8b1240092bed52f43d1 8200 Packages.gz
- 43604edf8989fc2787d07067355e91b2f8f1ebb2 8151 Packages.bz2
+ 17aaf35c51f20c1ae88b9c22839d5ea7e875a6fa 36836 Packages
+ b7b26f4d99a2fa9584c35d7ee305de22384917cc 8606 Packages.gz
+ 64bdc8bbc10048d5393c18d5ec14f1fee34acbcf 8427 Packages.bz2
 SHA256:
- b96c1fcc47dd1531768b3e59b67300695a3a927ce6cec26124b835f7e03e7485 32616 Packages
- 5ff51bf050303efc1640256d4dece0d9f7486ae8bbf825e62f406445b0c6cf06 8200 Packages.gz
- b6b14c62ba9b2d8059d94665baff8d3f869e840cd229d45ca87a0aff69d5413a 8151 Packages.bz2
+ c4c5b2091bf4d211d2ba64ce1ebf0510a371b72de3e97c1a7137163f2943135a 36836 Packages
+ bd9a2aa34c00c000e0891d56cf0c393dd4850f382885213bff3ba9e803f67f3c 8606 Packages.gz
+ ac49d5d5309b7339f35b08e09f8c1d1296905c8cca124c95a9de716794ce7d39 8427 Packages.bz2
