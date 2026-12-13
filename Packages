@@ -133,6 +133,27 @@ Author: crctdd
 Icon: file:///Library/PreferenceLoader/Preferences/CraneDropDown.bundle/icon.png
 Name: Crane Drop Down
 
+Package: com.crctdd.cranedd
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Essential: no
+Maintainer: crctdd
+Depends: preferenceloader, mobilesubstrate
+Conflicts: com.crctdd.cranedd
+Replaces: com.crctdd.cranedd
+Provides: com.crctdd.cranedd
+Filename: debs/com.crctdd.cranedd_1.0.0_iphoneos-arm64.deb
+Size: 150520
+MD5sum: 96bc86fcd535e00ef22452f361484c48
+SHA1: 2980ab60043a3508e6683149a03d9d7863111345
+SHA256: ad6f19adb426b4f00ddaba9ea9abc83e86d650ba76ee3cfcd9b78112870ebf6f
+Section: Tweaks
+Priority: optional
+Description: 图标四方向手势切换 Crane 容器，支持重启桌面与原生分组设置页面；内置微信角标修复（Crane 分身清零后自动重发聚合红点）。(支持iOS 15-17)
+Author: crctdd
+Icon: file:///var/jb/Library/PreferenceLoader/Preferences/CraneDropDown.bundle/icon.png
+Name: Crane Drop Down
+
 Package: com.gavin.swapfix
 Version: 1.0.0
 Architecture: iphoneos-arm64e
