@@ -749,6 +749,44 @@ Description: 支持为微信、QQ等应用设置后台拉起。
  管理页点应用进入独立设置页；最多32个应用，等待默认30秒。
 Name: 应用后台拉起 (App Relaunch)
 
+Package: com.xiaobai.relaunch
+Version: 2.1.1
+Architecture: iphoneos-arm64e
+Maintainer: Minis
+Installed-Size: 595
+Depends: firmware (>= 15.0), firmware (<< 18.0), mobilesubstrate, preferenceloader
+Conflicts: com.minis.wechatrelaunch
+Replaces: com.minis.wechatrelaunch
+Filename: debs/com.xiaobai.relaunch_2.1.1_iphoneos-arm64e.deb
+Size: 83192
+MD5sum: 0437f191c28282e6083e621fbbdd100e
+SHA1: 679a9c593f218f865e17e73cddfa0d23b103c08b
+SHA256: 4ad40a16a8ef88da1e2644afcfac2ca323ce29a17602402c77d4b46fc069de6a
+Section: Tweaks
+Priority: optional
+Description: 支持为微信、QQ等应用设置后台拉起。
+ 管理页点应用进入独立设置页；最多32个应用，等待默认30秒。
+Name: 应用后台拉起 (App Relaunch)
+
+Package: com.xiaobai.relaunch
+Version: 2.1.1
+Architecture: iphoneos-arm64
+Maintainer: Minis
+Installed-Size: 595
+Depends: firmware (>= 15.0), firmware (<< 18.0), mobilesubstrate, preferenceloader
+Conflicts: com.minis.wechatrelaunch
+Replaces: com.minis.wechatrelaunch
+Filename: debs/com.xiaobai.relaunch_2.1.1_iphoneos-arm64.deb
+Size: 83224
+MD5sum: 0a76ca9d8bd9f8100c7cee55c22466d9
+SHA1: 39e1c585013790611612923541574f9b8a2bd6c5
+SHA256: b587f4788bee036db320539ae0942523d2fb4a053a0bf52697085c9750d3d128
+Section: Tweaks
+Priority: optional
+Description: 支持为微信、QQ等应用设置后台拉起。
+ 管理页点应用进入独立设置页；最多32个应用，等待默认30秒。
+Name: 应用后台拉起 (App Relaunch)
+
 Package: com.xx.xhshook
 Version: 2.0.2
 Architecture: iphoneos-arm64e
