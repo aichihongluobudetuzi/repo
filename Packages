@@ -954,6 +954,25 @@ Name: 应用后台拉起 (App Relaunch)
 
 Package: com.xiaobai.relaunch
 Version: 2.1.3
+Architecture: iphoneos-arm64
+Maintainer: Minis
+Installed-Size: 579
+Depends: firmware (>= 15.0), firmware (<< 18.0), mobilesubstrate, preferenceloader
+Conflicts: com.minis.wechatrelaunch
+Replaces: com.minis.wechatrelaunch
+Filename: debs/com.xiaobai.relaunch_2.1.3_iphoneos-arm64.deb
+Size: 84432
+MD5sum: c82eea07a9f5ea3c7687b90c11060458
+SHA1: d5118ebec07ab14e3d829f7927329ceb7f88c534
+SHA256: 10509943dee240d5fb2071a5110d69a61ec8aaad274b28ba6dfa0ee817775481
+Section: Tweaks
+Priority: optional
+Description: 支持为微信、QQ等应用设置后台拉起。
+ 管理页点应用进入独立设置页；最多32个应用，等待默认30秒。
+Name: 应用后台拉起 (App Relaunch)
+
+Package: com.xiaobai.relaunch
+Version: 2.1.3
 Architecture: iphoneos-arm64e
 Maintainer: Minis
 Installed-Size: 579
